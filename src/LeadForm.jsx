@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
+import { PLANS } from '../shared/catalog.js';
 import { INTERESTS, validateLead } from '../shared/lead.js';
 
 // A demo build (static hosting, no API) validates the form and sends nothing.
 const DEMO = import.meta.env.VITE_DEMO === '1';
-const EMPTY = { name: '', email: '', interest: '', message: '', consent: false, website: '' };
+const EMPTY = { name: '', email: '', interest: '', plan: '', message: '', consent: false, website: '' };
 
-export default function LeadForm({ interest = '' }) {
-  const [values, setValues] = useState({ ...EMPTY, interest });
+// The set and finish live in the page, so the form and the offer always agree.
+export default function LeadForm({ interest, plan, onChoice }) {
+  const [typed, setValues] = useState(EMPTY);
+  const values = { ...typed, interest, plan };
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [failure, setFailure] = useState('');
@@ -18,6 +21,7 @@ export default function LeadForm({ interest = '' }) {
   const change = (event) => {
     const { name, type, value, checked } = event.target;
     start();
+    if (name === 'interest' || name === 'plan') return onChoice(name, value);
     setValues((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
   };
 
@@ -79,9 +83,13 @@ export default function LeadForm({ interest = '' }) {
       <label htmlFor="email">Email</label>
       <input {...field('email')} type="email" autoComplete="email" maxLength={160} />
       {error('email')}
+      <label htmlFor="plan">Set</label>
+      <select {...field('plan')}>
+        {PLANS.map((item) => <option key={item.id} value={item.id}>{item.name} · US$ {item.price}</option>)}
+      </select>
+      {error('plan')}
       <label htmlFor="interest">Finish</label>
       <select {...field('interest')}>
-        <option value="">Choose one</option>
         {INTERESTS.map((item) => <option key={item}>{item}</option>)}
       </select>
       {error('interest')}

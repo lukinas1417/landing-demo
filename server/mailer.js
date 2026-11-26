@@ -17,8 +17,8 @@ export function createMailer(env) {
       from: MAIL_FROM,
       to: MAIL_TO,
       replyTo: lead.email,
-      subject: `New enquiry: ${lead.interest}`,
+      subject: `New reservation: ${lead.plan}, ${lead.interest}`,
       // Plain text only, so visitor input is never rendered as HTML.
-      text: `Name: ${lead.name}\nEmail: ${lead.email}\nFinish: ${lead.interest}\n\n${lead.message || '(no message)'}`,
+      text: `Name: ${lead.name}\nEmail: ${lead.email}\nSet: ${lead.plan}\nFinish: ${lead.interest}\n\n${lead.message || '(no message)'}`,
     });
 }

@@ -61,8 +61,11 @@ export function usePageScroll() {
       document.documentElement.style.setProperty('--scroll', max > 0 ? window.scrollY / max : 0);
       // The button waits until the day story is over, so it never covers its text.
       const pastStory = document.getElementById('day').getBoundingClientRect().bottom < window.innerHeight / 2;
-      const beforeForm = document.getElementById('signup').getBoundingClientRect().top > window.innerHeight;
-      setSticky(pastStory && beforeForm);
+      // Hidden where the page already shows its own reserve buttons.
+      const offer = document.getElementById('offer').getBoundingClientRect();
+      const form = document.getElementById('signup').getBoundingClientRect();
+      const covered = (offer.top < window.innerHeight && offer.bottom > 0) || form.top < window.innerHeight;
+      setSticky(pastStory && !covered);
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(update);

@@ -22,7 +22,7 @@ function memoryStore() {
   };
 }
 
-const valid = { name: 'Ana Test', email: 'ANA@example.com', interest: 'Sand', message: 'Hi', consent: true, elapsedMs: 8000 };
+const valid = { name: 'Ana Test', email: 'ANA@example.com', interest: 'Sand', plan: 'pair', message: 'Hi', consent: true, elapsedMs: 8000 };
 
 async function serve(t, options = {}) {
   const store = options.store ?? memoryStore();
@@ -61,6 +61,14 @@ test('rejects invalid input with field errors', async (t) => {
   assert.equal(response.status, 422);
   assert.deepEqual(Object.keys((await response.json()).errors).sort(), ['consent', 'email', 'interest']);
   assert.equal(store.rows.length, 0);
+});
+
+test('accepts only plans from the catalogue and keeps different plans apart', async (t) => {
+  const { store, post } = await serve(t);
+  assert.equal((await post({ ...valid, plan: 'free' })).status, 422);
+  await post(valid);
+  await post({ ...valid, plan: 'studio' });
+  assert.deepEqual(store.rows.map((row) => row.plan), ['pair', 'studio']);
 });
 
 test('silently drops honeypot and instant submissions', async (t) => {

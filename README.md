@@ -7,14 +7,12 @@ Live demo (front end only, sends nothing): https://lukinas1417.github.io/landing
 
 ## Page flow
 
-1. Opening scene: the lamp is drawn, switches on and the headline rises. A switch turns it off and on.
-2. A day with the lamp: it stays on screen while scrolling changes its tone, power and angle.
-3. Playground: the visitor controls warmth and brightness.
-4. Key numbers, finish picker, offer, questions and sign-up form (the chosen finish is preselected).
+Opening scene, problem comparison, a day with the lamp, parts view, light playground, comparison table,
+offer with three sets, questions and sign-up form.
 
-Animations use CSS, SVG, IntersectionObserver and requestAnimationFrame, with no animation library.
-Visitors who ask their system for reduced motion get a still page. Text and prices are in
-`src/content.js`; the product drawing is `src/Lamp.jsx`.
+Motion uses GSAP (ScrollTrigger), CSS and SVG. The reasons for each section and technical choice are in
+[docs/architecture.md](docs/architecture.md). Text is in `src/content.js`, prices and options in
+`shared/catalog.js`.
 
 The demo has no invented testimonials, sales numbers or countdown timers.
 

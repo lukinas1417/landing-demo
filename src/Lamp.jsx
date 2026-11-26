@@ -13,11 +13,11 @@ export function kelvinToColor(kelvin) {
 }
 
 // The product, drawn in SVG: colour, power, head angle and finish animate through CSS transitions.
-export default function Lamp({ kelvin = 3200, power = 1, tilt = 0, body = '#6f7480', draw = false }) {
+export default function Lamp({ kelvin = 3200, power = 1, tilt = 0, body = '#6f7480', draw = false, scrub = false }) {
   const id = useId();
   const style = { '--light': kelvinToColor(kelvin), '--power': power, '--tilt': `${tilt}deg`, '--body': body };
   return (
-    <svg className={draw ? 'lamp draw' : 'lamp'} style={style} viewBox="0 0 400 440" role="img" aria-label="Desk lamp">
+    <svg className={`lamp${draw ? ' draw' : ''}${scrub ? ' scrub' : ''}`} style={style} viewBox="0 0 400 440" role="img" aria-label="Desk lamp">
       <defs>
         <linearGradient id={`${id}beam`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={{ stopColor: 'var(--light)', stopOpacity: 0.85 }} />

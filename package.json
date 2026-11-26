@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Animated product landing page (React) with a lead API (Express, MongoDB, email).",
+  "description": "Animated product landing page (React, GSAP) with a lead API (Express, MongoDB, email).",
   "engines": {
     "node": ">=22.9"
   },
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "express": "^5.3.0",
+    "gsap": "^3.15.1",
     "mongoose": "^9.13.1",
     "nodemailer": "^10.6.1",
     "react": "^19.3.1",
