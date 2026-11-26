@@ -4,7 +4,7 @@ const schema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     email: { type: String, required: true, index: true },
-    goal: { type: String, required: true },
+    interest: { type: String, required: true },
     message: String,
     consent: { type: Boolean, required: true },
     fingerprint: { type: String, required: true, unique: true },

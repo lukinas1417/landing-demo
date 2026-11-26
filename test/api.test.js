@@ -22,7 +22,7 @@ function memoryStore() {
   };
 }
 
-const valid = { name: 'Ana Test', email: 'ANA@example.com', goal: 'Work faster', message: 'Hi', consent: true, elapsedMs: 8000 };
+const valid = { name: 'Ana Test', email: 'ANA@example.com', interest: 'Sand', message: 'Hi', consent: true, elapsedMs: 8000 };
 
 async function serve(t, options = {}) {
   const store = options.store ?? memoryStore();
@@ -57,9 +57,9 @@ test('a repeated submission is stored once', async (t) => {
 
 test('rejects invalid input with field errors', async (t) => {
   const { store, post } = await serve(t);
-  const response = await post({ ...valid, email: 'nope', consent: false, goal: { $ne: null } });
+  const response = await post({ ...valid, email: 'nope', consent: false, interest: { $ne: null } });
   assert.equal(response.status, 422);
-  assert.deepEqual(Object.keys((await response.json()).errors).sort(), ['consent', 'email', 'goal']);
+  assert.deepEqual(Object.keys((await response.json()).errors).sort(), ['consent', 'email', 'interest']);
   assert.equal(store.rows.length, 0);
 });
 

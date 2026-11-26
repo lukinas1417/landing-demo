@@ -1,17 +1,22 @@
-# Course landing page (MERN)
+# Product landing page (MERN)
 
-A video-led sales page for a **fictional** course, with the back end that receives the sign-ups.
+An animated sales page for a **fictional** desk lamp, with the back end that receives the sign-ups.
 React front end, Express API, MongoDB storage and email notification.
 
-Live demo (front end only, sends nothing): https://lukinas1417.github.io/course-demo/
+Live demo (front end only, sends nothing): https://lukinas1417.github.io/landing-demo/
 
 ## Page flow
 
-Headline and video, then: the problem (before and after), course outline, who it is for,
-instructor and proof, offer, questions, sign-up form. The main button appears under the video after a few
-seconds, with a text link for people who prefer to read. Content is in `src/content.js`.
+1. Opening scene: the lamp is drawn, switches on and the headline rises. A switch turns it off and on.
+2. A day with the lamp: it stays on screen while scrolling changes its tone, power and angle.
+3. Playground: the visitor controls warmth and brightness.
+4. Key numbers, finish picker, offer, questions and sign-up form (the chosen finish is preselected).
 
-The demo has no invented testimonials, student numbers or countdown timers.
+Animations use CSS, SVG, IntersectionObserver and requestAnimationFrame, with no animation library.
+Visitors who ask their system for reduced motion get a still page. Text and prices are in
+`src/content.js`; the product drawing is `src/Lamp.jsx`.
+
+The demo has no invented testimonials, sales numbers or countdown timers.
 
 ## What happens to a submission
 

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Video-led course landing page (React) with a lead API (Express, MongoDB, email).",
+  "description": "Animated product landing page (React) with a lead API (Express, MongoDB, email).",
   "engines": {
     "node": ">=22.9"
   },

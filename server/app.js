@@ -34,7 +34,7 @@ export function createApp({ store, notifier, limiter = rateLimit(), trustProxy =
       const { lead, errors, ok } = validateLead(body);
       if (!ok) return res.status(422).json({ ok: false, errors });
       // The same submission sent twice (double click, retry) is stored once.
-      const fingerprint = createHash('sha256').update(JSON.stringify([lead.email, lead.goal, lead.message])).digest('hex');
+      const fingerprint = createHash('sha256').update(JSON.stringify([lead.email, lead.interest, lead.message])).digest('hex');
       const { created } = await store.save({ ...lead, fingerprint });
       res.status(created ? 201 : 200).json({ ok: true });
       // Saved first: a mail failure never loses the lead. Pending mail is retried.

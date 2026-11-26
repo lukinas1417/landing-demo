@@ -1,12 +1,12 @@
 import { useRef, useState } from 'react';
-import { GOALS, validateLead } from '../shared/lead.js';
+import { INTERESTS, validateLead } from '../shared/lead.js';
 
 // A demo build (static hosting, no API) validates the form and sends nothing.
 const DEMO = import.meta.env.VITE_DEMO === '1';
-const EMPTY = { name: '', email: '', goal: '', message: '', consent: false, website: '' };
+const EMPTY = { name: '', email: '', interest: '', message: '', consent: false, website: '' };
 
-export default function LeadForm() {
-  const [values, setValues] = useState(EMPTY);
+export default function LeadForm({ interest = '' }) {
+  const [values, setValues] = useState({ ...EMPTY, interest });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [failure, setFailure] = useState('');
@@ -79,12 +79,12 @@ export default function LeadForm() {
       <label htmlFor="email">Email</label>
       <input {...field('email')} type="email" autoComplete="email" maxLength={160} />
       {error('email')}
-      <label htmlFor="goal">Main goal</label>
-      <select {...field('goal')}>
+      <label htmlFor="interest">Finish</label>
+      <select {...field('interest')}>
         <option value="">Choose one</option>
-        {GOALS.map((goal) => <option key={goal}>{goal}</option>)}
+        {INTERESTS.map((item) => <option key={item}>{item}</option>)}
       </select>
-      {error('goal')}
+      {error('interest')}
       <label htmlFor="message">Anything we should know? (optional)</label>
       <textarea {...field('message')} rows={3} maxLength={1000} />
       {error('message')}
@@ -94,12 +94,12 @@ export default function LeadForm() {
       </div>
       <label className="consent">
         <input type="checkbox" name="consent" checked={values.consent} onChange={change} aria-invalid={Boolean(errors.consent)} />
-        <span>You may email me about this course. My data is used only for that.</span>
+        <span>You may email me about this product. My data is used only for that.</span>
       </label>
       {error('consent')}
       {failure && <p className="error" role="alert">{failure}</p>}
       <button type="submit" className="button" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending…' : 'Save my spot'}
+        {status === 'sending' ? 'Sending…' : 'Reserve mine'}
       </button>
     </form>
   );

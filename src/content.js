@@ -1,42 +1,40 @@
-// Everything a client would change lives here. The course below is fictional.
-export const VIDEO = {
-  // Set to an .mp4 URL or a YouTube embed URL. Empty shows the animated preview.
-  src: '',
-  // Seconds of the preview before the main button appears under the video.
-  ctaAfter: 9,
-  sceneSeconds: 4,
-  scenes: [
-    { cell: 'A1', title: 'It is Friday, 5 pm.', text: 'Your boss asks for the numbers.' },
-    { cell: 'B2', title: 'Five files. Three versions.', text: '"final_v2_REAL.xlsx" does not agree with the others.' },
-    { cell: 'C3', title: 'One clean table.', text: 'Data goes in once and is checked as it arrives.' },
-    { cell: 'D4', title: 'One dashboard.', text: 'The answer updates by itself.' },
-    { cell: 'E5', title: 'You can build this.', text: 'Step by step, with your own data.' },
-  ],
+// Everything a client would change lives here. The product, price and offer are fictional.
+export const BRAND = 'Duskline';
+
+export const HERO = {
+  title: ['Light', 'that', 'follows', 'your', 'day.'],
+  lead: 'One desk lamp that is crisp in the morning, calm in the evening and barely there at night.',
+  cta: 'Reserve mine',
 };
 
-export const PAINS = [
-  ['You copy and paste the same report every week.', 'The report refreshes from one source.'],
-  ['A single wrong cell breaks the totals.', 'Input rules stop bad data at the door.'],
-  ['Only one person understands the file.', 'Anyone on the team can read it.'],
-  ['Meetings start with "which number is right?"', 'Meetings start with what to do next.'],
+// Each moment changes the lamp while the visitor scrolls.
+export const MOMENTS = [
+  { time: '09:00', name: 'Focus', title: 'Start sharp.', text: 'Cool, bright light spreads over the desk so details stay clear.', kelvin: 5600, power: 1, tilt: 0 },
+  { time: '18:30', name: 'Unwind', title: 'Slow down.', text: 'The tone turns warm and the beam moves toward your book.', kelvin: 3200, power: 0.75, tilt: -16 },
+  { time: '23:15', name: 'Night', title: 'Just enough.', text: 'A low amber glow to find your glass of water without waking up.', kelvin: 2200, power: 0.32, tilt: 20 },
 ];
 
-export const MODULES = [
-  { n: 1, name: 'Clean data', you: 'Turn a messy export into a table you can trust.', time: '1h 20m' },
-  { n: 2, name: 'Formulas that last', you: 'Use lookups and conditions without fragile references.', time: '2h 05m' },
-  { n: 3, name: 'Summaries', you: 'Answer "how much, where, since when" with pivot tables.', time: '1h 35m' },
-  { n: 4, name: 'Dashboard', you: 'Build one screen your team understands at a glance.', time: '2h 10m' },
-  { n: 5, name: 'Automation', you: 'Remove the weekly copy and paste.', time: '1h 15m' },
+export const FACTS = [
+  { value: 900, unit: 'lm', label: 'at full power' },
+  { value: 95, unit: 'CRI', label: 'colours look true' },
+  { value: 2200, unit: 'K', label: 'warmest tone' },
+  { value: 5, unit: 'yr', label: 'warranty' },
 ];
 
-export const FIT = {
-  yes: ['You use spreadsheets at work and lose hours to rework.', 'You can set aside two or three hours a week.', 'You have a real file you want to fix.'],
-  no: ['You want advanced programming or data science.', 'You expect results without practising.'],
+export const FINISHES = [
+  { name: 'Graphite', body: '#6f7480' },
+  { name: 'Sand', body: '#d8c3a0' },
+  { name: 'Forest', body: '#5f8a70' },
+];
+
+export const OFFER = {
+  price: 'US$ 129',
+  note: 'sample price · no payment on this page',
+  items: ['Lamp and USB-C power adapter', 'Touch dimmer with memory', '30-day return (sample policy)'],
 };
 
 export const FAQ = [
-  ['Do I need experience?', 'No. If you can open a spreadsheet and type in a cell, you can start.'],
-  ['Which tool is used?', 'The lessons work in Excel and Google Sheets.'],
-  ['How long do I have access?', 'In a real offer, the access period and terms go here, in plain words.'],
-  ['What if it is not for me?', 'This sample offer includes a 7-day refund. A real page must state the seller’s actual policy.'],
+  ['Can I change the light by hand?', 'Yes. The automatic day cycle is optional and the touch control always works.'],
+  ['Does it need an app?', 'No. Everything works on the lamp itself.'],
+  ['When would it ship?', 'In a real offer, the delivery date and shipping cost go here, in plain words.'],
 ];
