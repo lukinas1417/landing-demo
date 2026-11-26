@@ -1,21 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 
+const NARROW = '(max-width: 52rem)';
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Index of the child marked [data-step] that is crossing the middle of the screen.
+// Index of the child marked [data-step] whose centre is closest to the reading line. It depends only on the
+// scroll position, so it moves in order in both directions at any screen shape.
 export function useActiveStep() {
   const ref = useRef(null);
   const [active, setActive] = useState(0);
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(Number(entry.target.dataset.step));
-      },
+    const steps = [...ref.current.querySelectorAll('[data-step]')];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       // On narrow screens the lamp covers the top, so the reading line sits lower.
-      { rootMargin: window.matchMedia('(max-width: 52rem)').matches ? '-75% 0px -24% 0px' : '-50% 0px -49% 0px' },
-    );
-    ref.current.querySelectorAll('[data-step]').forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+      const line = window.innerHeight * (window.matchMedia(NARROW).matches ? 0.77 : 0.5);
+      const distances = steps.map((step) => {
+        const box = step.getBoundingClientRect();
+        return Math.abs(box.top + box.height / 2 - line);
+      });
+      setActive(distances.indexOf(Math.min(...distances)));
+    };
+    const schedule = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
   return [ref, active];
 }

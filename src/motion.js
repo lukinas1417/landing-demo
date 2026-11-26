@@ -43,7 +43,11 @@ export function useMotion(setup) {
 }
 
 const mix = (a, b, t) => a + (b - a) * t;
-const clock = (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(Math.round(minutes) % 60).padStart(2, '0')}`;
+// Round once, so the hour and the minutes always belong to the same instant.
+const clock = (value) => {
+  const total = Math.round(value);
+  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+};
 
 // Blends lamp and clock continuously between the moments, following the scroll position.
 export function dayScrub(gsap, section) {

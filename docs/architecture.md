@@ -30,9 +30,13 @@ are no invented reviews, sales numbers, countdown timers, stock warnings or heal
 | GSAP loaded after the page is usable | It is not needed to read or to reserve. |
 | `position: sticky` instead of scripted pinning | Fewer layout jumps on mobile. |
 | SVG product drawing instead of video or photos | A few kilobytes, sharp at any size, recoloured by CSS. |
-| Reduced-motion setting respected | The same content appears still, and GSAP is not downloaded. |
+| Calm mode for reduced motion | Light, colour and text still fade; nothing travels, zooms or loops, and GSAP is not downloaded. Windows with animation effects off falls in this mode. |
 
 If the animation file fails to load, every section keeps readable content.
+
+The active moment of the day is taken from the step closest to a reading line. An earlier version used
+`IntersectionObserver` margins in percent, which browsers measure against the width, so on wide screens the
+steps changed out of order.
 
 ## Loading
 

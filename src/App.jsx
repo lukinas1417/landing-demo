@@ -43,7 +43,7 @@ function Day() {
   const motionRef = useMotion(dayScrub);
   const [still, setStill] = useState(false);
   const moment = MOMENTS[active];
-  // With motion, GSAP blends the lamp continuously. With reduced motion, it jumps between moments.
+  // With motion, GSAP blends the lamp continuously. With reduced motion, it cross-fades between moments.
   const setRefs = (element) => {
     stepsRef.current = element;
     motionRef.current = element;
@@ -52,8 +52,8 @@ function Day() {
   return (
     <section id="day" className="day" ref={setRefs} data-moment={active}>
       <div className="stage">
-        <p className="clock">{still ? moment.time : MOMENTS[0].time}</p>
-        <Lamp {...(still ? moment : MOMENTS[0])} scrub />
+        <p className="clock" key={still ? moment.time : 'live'}>{still ? moment.time : MOMENTS[0].time}</p>
+        <Lamp {...(still ? moment : MOMENTS[0])} scrub={!still} />
         <ol className="dots" aria-hidden="true">
           {MOMENTS.map((item, i) => <li key={item.name} className={i === active ? 'on' : ''}>{item.name}</li>)}
         </ol>

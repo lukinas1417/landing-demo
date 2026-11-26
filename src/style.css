@@ -230,9 +230,17 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 3re
   .moments article { min-height: 55svh; transform: translateY(1.5rem); }
   .offer { grid-template-columns: 1fr; gap: 1rem; }
 }
+/* Calm mode, for visitors who reduce motion: light and colour still fade, but nothing travels, zooms or loops. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .button::after { display: none; }
+  .button:hover, .plans label:hover, .finishes input:hover { transform: none; }
+  .lamp .head, .moments article, .knob::after, .button.sticky { transition-property: opacity, background-color, visibility; }
+  .moments article { transform: none; }
+  .lamp .glow, .lamp stop, .lamp .bulb { transition-duration: .8s; }
+  .lamp.draw .frame { stroke-dasharray: none; animation: appear 1s both; }
+  .word > span { animation: appear 1s calc(.4s + var(--i) * 90ms) both; }
+  .clock, .done, details[open] p, .offer-lamp > div { animation: appear .6s both; }
 }
 .button.magnet { transition: box-shadow .25s, filter .25s; }
 .button.magnet:hover { filter: brightness(1.06); }
